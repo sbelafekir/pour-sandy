@@ -181,11 +181,11 @@ async function vider() {
     const n = aEnvoyer[0];
     const retard = Date.now() - n.t;
     const texte = retard > 2 * 60000 ? `${n.m} (${ilYa(retard)})` : n.m;
-    const adresse = `${PREVENIR}/publish?title=Pour%20Sandy&tags=${n.tags}&priority=${n.p}&message=${encodeURIComponent(texte)}`;
+    const adresse = `${PREVENIR}?title=Pour%20Sandy&tags=${n.tags}&priority=${n.p}`;
     const stop = new AbortController();
     const delai = setTimeout(() => stop.abort(), 8000);
     try {
-      await fetch(adresse, { mode: 'no-cors', cache: 'no-store', referrerPolicy: 'no-referrer', signal: stop.signal });
+      await fetch(adresse, { method: 'POST', body: texte, mode: 'no-cors', cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: true, signal: stop.signal });
     } catch (e) {
       break;
     } finally {
