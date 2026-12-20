@@ -152,7 +152,7 @@ function marquerLue(i) {
 
 // mon téléphone sonne quand elle passe sur le site ou ouvre une lettre (appli ntfy, gratuite, sans compte).
 // la notif dit juste ça : pas de lieu, pas d'appareil, rien d'autre. vide = rien ne part.
-const PREVENIR = "https://ntfy.sh/ps-p8xlv7rx0pdnmebc7mjdx9";
+const PREVENIR = "https://ntfy.sh/ps-ahnpuvwjqbvmfqu3pxl2xw";
 const TROIS_HEURES = 3 * 60 * 60 * 1000;
 
 // pas de notif pour mes tests : l'aperçu, un fichier local, ou un appareil où j'ai déjà ouvert l'aperçu
