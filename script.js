@@ -152,7 +152,9 @@ function marquerLue(i) {
 
 // mon téléphone sonne quand elle passe sur le site ou ouvre une lettre (appli ntfy, gratuite, sans compte).
 // la notif dit juste ça : pas de lieu, pas d'appareil, rien d'autre. vide = rien ne part.
-const PREVENIR = "https://ntfy.sh/ps-ahnpuvwjqbvmfqu3pxl2xw";
+const PREVENIR = "https://api.telegram.org/bot9079967868:AAE1m2HCrN6PhVhIpbmUCXXQLh-i6vdSf0g/sendMessage";
+const CHAT = "889331047";
+const EMOJI = { eyes: "👀", love_letter: "💌" };
 const TROIS_HEURES = 3 * 60 * 60 * 1000;
 
 // pas de notif pour mes tests : l'aperçu, un fichier local, ou un appareil où j'ai déjà ouvert l'aperçu
@@ -181,11 +183,11 @@ async function vider() {
     const n = aEnvoyer[0];
     const retard = Date.now() - n.t;
     const texte = retard > 2 * 60000 ? `${n.m} (${ilYa(retard)})` : n.m;
-    const adresse = `${PREVENIR}?title=Pour%20Sandy&tags=${n.tags}&priority=${n.p}`;
+    const adresse = `${PREVENIR}?chat_id=${CHAT}&text=${encodeURIComponent((EMOJI[n.tags] ? EMOJI[n.tags] + " " : "") + texte)}`;
     const stop = new AbortController();
     const delai = setTimeout(() => stop.abort(), 8000);
     try {
-      await fetch(adresse, { method: 'POST', body: texte, mode: 'no-cors', cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: true, signal: stop.signal });
+      await fetch(adresse, { mode: 'no-cors', cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: true, signal: stop.signal });
     } catch (e) {
       break;
     } finally {
